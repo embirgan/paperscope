@@ -1,0 +1,4 @@
+# Keep launchers runnable after a git clone on any OS.
+*.command text eol=lf
+*.sh      text eol=lf
+*.bat     text eol=crlf
