@@ -1,4 +1,79 @@
-.venv/
+# ---------------------------------------------------------------- Python
 __pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+pip-wheel-metadata/
+*.spec
+
+# Virtual environments (created by run.command / run.sh / run.bat)
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Test, coverage and type-checker caches
 .pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.hypothesis/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------- Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.streamlit/secrets.toml
+.streamlit/credentials.toml
+.claude/settings.local.json
+
+# ---------------------------------------------------------------- PaperScope output
+# Downloaded papers (may be copyrighted, never commit them)
 *.pdf
+pdfs/
+downloads/
+*.zip
+# Exports written by the dashboard / CLI
+paperscope_*.csv
+paperscope_*.bib
+paperscope_*.ris
+paperscope_*.json
+results.*
+*.log
+
+# Tool working folders
+.taste-skill/
+shots/
+
+# ---------------------------------------------------------------- Editors and OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
