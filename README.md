@@ -10,6 +10,7 @@
 ![Platforms](https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-supported-3c873a?style=flat-square)
 [![Built on scihub.py](https://img.shields.io/badge/built%20on-scihub.py-555?style=flat-square&logo=github)](https://github.com/zaytoun/scihub.py)
 [![Data from OpenAlex](https://img.shields.io/badge/data-OpenAlex-e2733a?style=flat-square)](https://openalex.org)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
 [Overview](#overview) • [Getting started](#getting-started) • [Usage](#usage) • [How it works](#how-it-works) • [Troubleshooting](#troubleshooting)
 
@@ -35,30 +36,33 @@ PaperScope turns a keyword search into a filtered list of papers you can work wi
 
 ## Getting started
 
-### Prerequisites
+All you need is an internet connection. The setup installs Python 3.12 if your computer doesn't have Python 3.9+ yet.
 
-- [Python 3.9+](https://www.python.org/downloads/) (`brew install python` on macOS)
-- An internet connection
-
-### Run the dashboard
-
-Clone the repository, then start the launcher for your system:
+### 1. Download
 
 ```bash
 git clone https://github.com/embirgan/paperscope.git
 cd paperscope
 ```
 
-| System | Command |
-|---|---|
-| macOS | Double-click `run.command`, or run `./run.command` |
-| Windows | Double-click `run.bat` |
-| Linux | `./run.sh` |
+Or use **Code → Download ZIP** on GitHub and unzip it.
 
-The first launch creates a private `.venv` and installs the dependencies (about a minute). After that it starts in seconds and opens your browser at http://localhost:8501.
+### 2. Run the setup once
+
+| System | Setup | What it does |
+|---|---|---|
+| macOS | Double-click `setup.command` | Installs Python if needed (Homebrew or python.org), clears the download quarantine, creates `.venv`, installs dependencies, runs the self-test, adds a **PaperScope** app to the Desktop |
+| Windows | Double-click `setup.bat` | Installs Python if needed (winget or python.org, no admin rights), unblocks the files, creates `.venv`, installs dependencies, runs the self-test, adds Desktop and Start menu shortcuts |
+| Linux | `bash setup.command --no-shortcut` | Same, using your system Python |
 
 > [!TIP]
-> On macOS, the first double-click may be blocked by Gatekeeper. Right-click `run.command` → **Open** → **Open**. If you get *permission denied*, run `chmod +x run.command` once.
+> On macOS, Gatekeeper blocks the first double-click on a downloaded script. Right-click `setup.command` → **Open** → **Open**, or run `bash setup.command` in Terminal. The setup then clears the block for every file in the folder.
+
+### 3. Start PaperScope
+
+Double-click the **PaperScope** shortcut on your Desktop. You can also use `run.command` (macOS), `run.bat` (Windows) or `./run.sh` (Linux). The dashboard opens in your browser at http://localhost:8501.
+
+Both setups accept `--no-shortcut` / `-NoShortcut`, and `--uninstall` / `-Uninstall` to remove `.venv` and the shortcuts.
 
 <details>
 <summary>Manual setup</summary>
@@ -166,7 +170,8 @@ From the detected methods PaperScope derives the research type (Quantitative, Qu
 │   ├── export.py          # CSV, BibTeX, RIS, JSON
 │   └── vendor/scihub.py   # Upstream scihub.py (unmodified)
 ├── tests/                 # Offline test suite (python -m pytest -q)
-└── run.command / run.sh / run.bat
+├── setup.command / setup.bat / setup.ps1   # One-time setup (macOS, Windows)
+└── run.command / run.sh / run.bat           # Launchers
 ```
 
 ## Troubleshooting
